@@ -15,11 +15,37 @@ document.addEventListener("DOMContentLoaded", function () {
             const movieNameSpan = li.querySelector('.name');
             const currentName = movieNameSpan.textContent;
             
-            const newName = prompt("Enter new movie name:", currentName);
+           
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.value = currentName;
+            input.className = 'edit-input';
+           
+            movieNameSpan.style.display = 'none';
+            li.insertBefore(input, movieNameSpan.nextSibling);
             
-            if (newName && newName.trim() !== '') {
-                movieNameSpan.textContent = newName.trim();
+           
+            input.focus();
+            input.select();
+            
+            function saveEdit() {
+                const newName = input.value.trim();
+                if (newName !== '') {
+                    movieNameSpan.textContent = newName;
+                }
+                movieNameSpan.style.display = 'inline';
+                input.remove();
             }
+            
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    saveEdit();
+                }
+            });
+            
+            input.addEventListener('blur', function() {
+                saveEdit();
+            });
         }
     })
 
